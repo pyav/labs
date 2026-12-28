@@ -23,15 +23,12 @@ public class LoggerRateLimiter {
     public boolean shouldPrintMessage(int timestamp, String message) {
         if (map.containsKey(message)) {
             int val = map.get(message);
-            if (val + 10 <= timestamp) {
-                map.put(message, timestamp);
-                return true;
+            if (timestamp < val + 10) {
+                return false;
             }
-        } else {
-            map.put(message, timestamp);
-            return true;
         }
-        return false;
+        map.put(message, timestamp);
+        return true;
     }
 
     public static void main(String[] args) {
