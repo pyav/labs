@@ -8,12 +8,12 @@
 
 public class RichestWealth {
     public int maximumWealth(int[][] accounts) {
-        int max = 0;
+        int max = 0, sum = 0;
 
-        for (int i = 0; i < accounts.length; i++) {
-            int sum = 0;
-            for (int j = 0; j < accounts[0].length; j++) {
-                sum += accounts[i][j];
+        for(int[] wealth : accounts) {
+            sum = 0;
+            for(int val : wealth) {
+                sum += val;
             }
             max = Math.max(max, sum);
         }
