@@ -11,25 +11,20 @@ public class ProductOfArrayExceptSelf {
 
     public int[] productExceptSelf(int[] nums) {
         int n = nums.length;
-        int[] prod = new int[n];
-        prod[n-1] = nums[n-1];
+        int[] result = new int[n];
 
-        for (int i = n-2; i > 0; i--) {
-            prod[i] = prod[i+1] * nums[i];
+        result[n-1] = 1;
+
+        for (int i = n-2; i >= 0; i--) {
+            result[i] = result[i+1] * nums[i+1];
         }
 
         int preMult = 1;
-        int[] result = new int[n];
-        for (int i = 0; i < n-1; i++) {
-            if (0 == i) {
-                result[i] = prod[i+1];
-                preMult *= nums[i];
-                continue;
-            }
-            result[i] = preMult * prod[i+1];
+
+        for (int i = 0; i < n; i++) {
+            result[i] *= preMult;
             preMult *= nums[i];
         }
-        result[n-1] = preMult;
 
         return result;
     }
