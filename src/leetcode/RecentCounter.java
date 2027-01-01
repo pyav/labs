@@ -9,22 +9,30 @@
  * 3
  */
 
-import java.util.LinkedList;
-import java.util.Queue;
+import java.util.*;
 
 public class RecentCounter {
-    private Queue<Integer> queue;
+    private NavigableMap<Integer, Integer> map = null;
 
     public RecentCounter() {
-        queue = new LinkedList<>();
+        map = new TreeMap<>();
     }
 
     public int ping(int t) {
-        queue.offer(t);
-        while (queue.peek() < t - 3000) {
-            queue.poll();
+        Integer previousKey = map.lowerKey(t);
+        int cumulativeCount = 1;
+
+        if (previousKey != null) {
+            cumulativeCount += map.get(previousKey);
         }
-        return queue.size();
+        map.put(t, cumulativeCount);
+
+        Integer lowerKey = map.lowerKey(t-3000);
+
+        if (lowerKey != null) {
+            return cumulativeCount - map.get(lowerKey);
+        }
+        return cumulativeCount;
     }
 
     public static void main(String[] args) {
